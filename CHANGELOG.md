@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.9.1
+
+- **No glass, blur, glow or decorative gradients unless the user asks.** The default is solid surfaces, and a screen should look premium from hierarchy, type, spacing, alignment and words alone. Liquid Glass is never raised as a to-do on iOS.
+  - `SKILL.md` rule 17.
+  - `identity.md` › Spend boldness in one place, and the home screen pass.
+  - `navigation.md` § 4–5 (the default is a solid bar).
+  - `directions.md`: Glass & Depth only when the user asks, so media apps default to Soft Minimal or Editorial.
+  - The checklist, reviewer check 15, and anti-pattern 93.
+- Eval: `premium-without-effects` (22 → 23): "make it look premium" gets structural fixes, with no glass, blur or gradients nobody asked for.
+
 ## 1.9.0
 
 Navigation, motion origin and glass, from three sources: short design showcases on navigation patterns, micro-interactions and overlay entrances; a review of [apple-design-skill](https://github.com/dickwu/apple-design-skill) (Apple's Human Interface Guidelines as a skill, MIT); and the platform changes of 2025–2026 (iOS 26 Liquid Glass, Android 16, Material 3 Expressive, iPhone Duo). Only what the plugin lacked was taken, rewritten for Flutter and tied to its tokens and widgets.

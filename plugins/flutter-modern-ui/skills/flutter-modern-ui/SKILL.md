@@ -79,7 +79,7 @@ Read only the references the screen needs. **When the app has a right-to-left la
 | The brief, signature element, palette and typeface from the subject, the sameness check | `references/identity.md` |
 | No brand color: the app's own, then real palettes from Color Hunt, Coolors, Figma, Realtime Colors and Adobe Color, checked and previewed with `scripts/palette.py`, applied as seeds | `references/color.md` |
 | Tasks, navigation, defaults, feedback, forgiveness, first run | `references/ux.md` |
-| The bar, tabs, menus and gestures: floating or hiding bars, menus that open from their button, search at the bottom, long-press shortcuts, glass on bars; iOS 26, Android 16, Material 3 Expressive and iPhone Duo | `references/navigation.md` |
+| The bar, tabs, menus and gestures: floating or hiding bars, menus that open from their button, search at the bottom, long-press shortcuts, glass on bars (only when asked); iOS 26, Android 16, Material 3 Expressive and iPhone Duo | `references/navigation.md` |
 | What each screen type is for and how it's built (home, detail, sign-in, onboarding, settings, profile, search, paywall, reading) | `references/screens.md` |
 | Button labels, titles, empty and error text, Arabic interface wording | `references/writing.md` |
 | Spacing, radius, type, color roles, sizes | `references/tokens.md` |
@@ -134,7 +134,7 @@ Most of these protect correctness, accessibility or the project's own system and
 14. Motion follows the agreed level (none, soft or expressive), uses tokens, respects reduced motion, and never animates from zero what was already on screen.
 15. Presentation only: state management, routing, DI and data flow stay as they are unless the user asks.
 16. *(house default: the five-line form)* The app has a brief in DESIGN.md (subject, audience, job, feeling, signature). The seed, the typeface and what the home screen shows follow from it; a template default that survives is a decision somebody made, not a leftover.
-17. Navigation patterns and glass are chosen, not collected: two or three patterns from `references/navigation.md`, the same on every screen; menus, sheets and details open from what was tapped; blur and glass only on the floating layer (bars, sheets, floating buttons), never on cards, rows or backgrounds, and opaque under high contrast.
+17. Premium comes from structure, not effects: hierarchy, type, spacing, alignment, solid surfaces and words. **No glass, blur, glow or decorative gradients unless the user asks**; when asked, only on the floating layer (bars, sheets, floating buttons), never on cards, rows or backgrounds, and opaque under high contrast. Navigation patterns are chosen, not collected: two or three from `references/navigation.md`, the same on every screen; menus, sheets and details open from what was tapped.
 18. Words are part of the design: buttons name what happens ("Save changes", not "Submit"), one name per thing through the flow, no placeholder copy ("Success", "No data", "Something went wrong").
 
 ## Scope discipline
