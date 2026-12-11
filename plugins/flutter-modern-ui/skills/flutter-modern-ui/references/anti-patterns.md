@@ -138,6 +138,7 @@ Things that make Flutter UI look default, dated, inconsistent or machine-generat
 | 90 | A menu or dialog that pops up from the screen's center for a button in the corner | cause and effect are lost | open from the anchor (`MenuAnchor`, `ScaleTransition(alignment:)`), container transform for card → detail |
 | 91 | `BackdropFilter` on cards or list rows ("glass cards") | muddled hierarchy, contrast that changes with what's behind, dropped frames in lists | glass only on bars, sheets and floating buttons; cards opaque or tonal (`directions.md` › Glass & Depth) |
 | 92 | Swipe between top-level destinations, or across a view with carousels, swipe actions or sliders | gestures collide; top-level places aren't side by side | swipe only between peer views of one list (`TabBarView`); top-level switches fade |
+| 93 | Glass, blur, glow or gradients added unasked to make a screen look premium | hides weak structure instead of fixing it; costs contrast and frames; reads as a template | solid surfaces; fix hierarchy, type, spacing and alignment first; effects only when the user asks |
 
 ## Smell test
 
