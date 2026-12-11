@@ -170,6 +170,7 @@ Hero(tag: 'invoice-${invoice.id}', child: ClipRRect(borderRadius: AppRadius.card
 - Content that changes inside a sheet (step 1 → 2): `StateSwitcher`, and `AnimatedSize` so the sheet height follows.
 - The keyboard: sheets lift their content by the inset (`SheetScaffold`), no extra animation needed.
 - Custom dialog entrance (rarely needed): `showGeneralDialog` with `FadeTransition` + `ScaleTransition(0.96 → 1)` and `AppCurves.enter`.
+- Menus and popovers open from their anchor, not the screen's center (`principles.md` › Origin): a custom one uses `ScaleTransition(alignment: anchorCorner.resolve(Directionality.of(context)), scale: Tween(begin: 0.9, end: 1.0).animate(…))` with a fade, `AppDurations.fast`, `AppCurves.enter`.
 
 ## 13. Skeleton → content
 
@@ -203,6 +204,28 @@ NotificationListener<ScrollUpdateNotification>(
 
 - Parallax header image: `SliverAppBar(expandedHeight: 240, flexibleSpace: FlexibleSpaceBar(collapseMode: CollapseMode.parallax, background: image))`.
 - Extended FAB that collapses while scrolling down: `FloatingActionButton.extended(isExtended: !_scrollingDown, …)` inside `AnimatedSize`.
+- Bottom bar that steps aside while reading (only where DESIGN.md › Navigation chose it; never on forms; `navigation.md` § 2):
+
+```dart
+NotificationListener<UserScrollNotification>(
+  onNotification: (n) {
+    final atEnd = n.metrics.extentAfter == 0;
+    final hide = n.direction == ScrollDirection.reverse && !atEnd;
+    final show = n.direction == ScrollDirection.forward || atEnd;
+    if (hide && _barVisible) setState(() => _barVisible = false);
+    if (show && !_barVisible) setState(() => _barVisible = true);
+    return false;
+  },
+  child: list,
+)
+// bottomNavigationBar: AnimatedSlide(
+//   offset: _barVisible ? Offset.zero : const Offset(0, 1),
+//   duration: context.motion(AppDurations.medium), curve: AppCurves.standard,
+//   child: bar)
+// with Scaffold(extendBody: true), so the content fills the space the bar leaves.
+// Show it again when focus or a screen reader enters the bar, and while the keyboard is open.
+```
+
 - No scroll-jacking, no snapping that fights the user.
 
 ## 16. Gestures and physics

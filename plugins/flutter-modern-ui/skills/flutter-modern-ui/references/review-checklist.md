@@ -19,6 +19,14 @@ Run before reporting UI work as done, against the code **and the screenshots** (
 - [ ] The screens match the agreed look (cards, plain rows or rich in DESIGN.md); nothing reads as unstyled defaults.
 - [ ] `lint_ui.py --diff` is clean, or each finding is a marked, explained exception.
 
+## Navigation and motion origin
+- [ ] Tabs navigate and never act; 3–5 destinations with icons and visible labels; selection shown by more than color.
+- [ ] At most two or three navigation patterns (`navigation.md` § 2), recorded in DESIGN.md and used the same way on every screen; each gesture has a visible twin.
+- [ ] A bar that hides on scroll comes back on scroll-up, at the list's end and with focus; it never hides on forms or under an open keyboard.
+- [ ] A floating bar sits in the safe area plus padding, keeps 48 px targets and 4.5:1 labels, and lists end above it.
+- [ ] Menus, popovers, sheets and details open from what was tapped and close back toward it; indicators slide rather than jump.
+- [ ] Glass or blur appears only on bars, sheets and floating buttons (at most one frosted hero, listed in DESIGN.md), and turns opaque under high contrast.
+
 ## Hierarchy
 - [ ] The most important element is obvious within one second (size + weight + position).
 - [ ] One primary action per screen and per sheet.

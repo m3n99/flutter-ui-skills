@@ -128,6 +128,17 @@ Things that make Flutter UI look default, dated, inconsistent or machine-generat
 | 85 | A stamp or seal placed at a fraction of the page (`pw.Alignment(0.6, 0.7)`) | lands on text as soon as the content above changes height | anchor it inside its block (`pw.Stack` in the signature slot) |
 | 86 | PDF layouts reviewed in code only, or only with typical data | clipping, collisions and `null` reach paper | typical, empty-optional and longest samples → rasterize → open every page |
 
+## Navigation and glass
+
+| # | Anti-pattern | Why it hurts | Fix |
+|---|---|---|---|
+| 87 | Every showcase trick on one app: floating pill, hiding bar, swipe tabs, drawer, animated icons, full-screen back swipe | reads as a demo; gestures fight each other | two or three patterns from `navigation.md` § 2, recorded in DESIGN.md |
+| 88 | "New", "Scan" or "Log out" as a tab | a tab that acts breaks the model of places; a mis-tap fires an action | destinations only; actions in a FAB, toolbar or menu |
+| 89 | A bottom bar that hides on scroll on a form, a settings screen or a short list, or never comes back at the list's end | the save action or navigation vanishes when needed | hide only on long reading screens; show on scroll-up, at the end, with focus and with the keyboard |
+| 90 | A menu or dialog that pops up from the screen's center for a button in the corner | cause and effect are lost | open from the anchor (`MenuAnchor`, `ScaleTransition(alignment:)`), container transform for card → detail |
+| 91 | `BackdropFilter` on cards or list rows ("glass cards") | muddled hierarchy, contrast that changes with what's behind, dropped frames in lists | glass only on bars, sheets and floating buttons; cards opaque or tonal (`directions.md` › Glass & Depth) |
+| 92 | Swipe between top-level destinations, or across a view with carousels, swipe actions or sliders | gestures collide; top-level places aren't side by side | swipe only between peer views of one list (`TabBarView`); top-level switches fade |
+
 ## Smell test
 
 If a screenshot could be any app, it's not done. Look for the **signature element the brief names** (`identity.md` › Find the signature), in the places DESIGN.md lists and nowhere else. A KPI row, a gradient hero or tinted icon badges are not a signature: they are on `identity.md`'s list of defaults that show up whatever the subject.

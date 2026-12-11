@@ -80,11 +80,19 @@ Typical moves: big images at 3:2 or 4:5, serif titles, small-caps overlines (lab
 | Radius | card 20–28 · control 14 · sheet 28 |
 | Control height | touch 52 · desktop 44 |
 | Background | gradient or blurred artwork behind content |
-| Cards | `ClipRRect` + `BackdropFilter(ImageFilter.blur(sigmaX: 20, sigmaY: 20))`, fill `surface` at 0.55 alpha, 1 px border `onSurface` at 0.08 |
+| Glass (functional layer only) | bars, sheets, floating buttons and popovers: `ClipRRect` + `BackdropFilter(ImageFilter.blur(sigmaX: 24, sigmaY: 24))`, fill `surface` at 0.7–0.8 alpha (about 0.3 for clear glass over media, with a ~35 % dark scrim when the media is bright), 1 px border `onSurface` at 0.08 |
+| Cards | opaque or tonal on the artwork-tinted background (`surfaceContainer` at 0.9–1.0 alpha), never blurred; one hero surface may be frosted over the signature motif (see below) |
 | Motion | parallax on scroll, Hero on artwork, slow 350–450 ms |
 | RTL fit | full; light comes from the top, so shadows and highlights don't mirror; parallax and drifting backgrounds move on the vertical axis or follow the reading direction |
 
-Rules: blur is expensive: at most 2–3 blurred elements on screen, never inside long lists. Text over busy backgrounds must keep 4.5:1; check the worst spot (`a11y_test.dart` measures it per screen).
+Rules:
+- **Glass belongs to the layer that floats over content** (tab bar, toolbar, sheet, popover, floating button), as in Apple's Liquid Glass. Cards, list rows and backgrounds are content: blurring them muddles the hierarchy, costs frames in every list and loses contrast. The direction's depth comes from the artwork behind and the glass bars over it, not from frosted cards.
+- **One exception, chosen in the brief**: a single hero surface frosted over the app's own motif (the logo shape, the artwork) can be the signature. It appears once, on one screen, and is listed in DESIGN.md.
+- Blur is expensive: at most 2–3 blurred surfaces on screen, never inside a list item.
+- Labels on glass stay monochrome; color only the selected item or the one primary action.
+- Text over glass or busy backgrounds keeps 4.5:1 at the worst spot, at rest and mid-scroll (`a11y_test.dart` measures it per screen).
+- Under high contrast (`MediaQuery.highContrastOf`) glass turns opaque; Flutter has no reduce-transparency signal, so high contrast is the cue. Under reduced motion nothing morphs.
+- On Android, glass bars read as borrowed from iOS: use an opaque or barely translucent bar there unless the brief says otherwise. iOS-specific notes: `navigation.md` § 4–5.
 
 ---
 

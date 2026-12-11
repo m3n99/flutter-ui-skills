@@ -38,6 +38,7 @@ The same fourteen checks, in the same order, as `flutter-ui-verify` › `referen
 12. **Wide windows**: capped content width, rail navigation, no stretched phone layout.
 13. **Consistency**: across screenshots and with DESIGN.md.
 14. **Signature**: the brief's signature element is where DESIGN.md says it appears, and absent elsewhere. A KPI row or tinted icon badges are not a signature.
+15. **Navigation and glass**: the bar and the patterns DESIGN.md › Navigation lists, the same on every screen; tabs that only navigate, with labels; a floating bar clear of the home indicator with the last row above it; blur only on bars, sheets and floating buttons, never on cards or rows.
 
 Check the look before the details: DESIGN.md records whether list screens are cards, plain rows or rich. Flag any screen that reads as unstyled defaults (bare `ListTile` rows, untinted surfaces, no pills) when the agreed look is cards or rich, and say which reference composition it should follow.
 

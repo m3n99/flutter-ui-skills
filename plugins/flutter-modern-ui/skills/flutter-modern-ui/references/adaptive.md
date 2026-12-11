@@ -83,5 +83,7 @@ From expanded width, show list + detail side by side; from large width, data-hea
 ## Platform-specific polish
 
 - iOS: Cupertino back swipe (default), `Switch.adaptive`, `CircularProgressIndicator.adaptive`, `showAdaptiveDialog`, `RefreshIndicator.adaptive`. Keep the brand look otherwise identical.
-- Android: predictive back (template's page transitions; enable `android:enableOnBackInvokedCallback="true"` in the manifest).
+- iOS 26+: the system's own bars are Liquid Glass and Flutter's Cupertino widgets don't draw it yet; keep the app's branded bar, or glass on bars only, and ask before adding a native-control package (`navigation.md` § 4–5).
+- Android: predictive back (template's page transitions). Apps targeting API 36 (Android 16) get the predictive back animations by default and can't opt out of edge-to-edge; below API 36, enable `android:enableOnBackInvokedCallback="true"` in the manifest. Never intercept Back except with `PopScope` to protect unsaved edits.
+- iPhone Duo and other wide, short windows: system bars may move to the side; Flutter's bars stay where the code puts them, so layouts key off width (and height), never the device model (`navigation.md` § 5).
 - Haptics on touch only (`HapticFeedback.selectionClick` for toggles, `lightImpact` for success), never on desktop.

@@ -1,6 +1,6 @@
 ---
 name: flutter-modern-ui
-description: Build or restyle Flutter UI and UX so it looks modern, belongs to the app's subject and stays consistent with the project's design system — screens, flows, interface wording, themes, adaptive phone/tablet/desktop layouts, sheets, dashboards, RTL and Arabic, printed PDFs. Use when building or changing a Flutter screen or widget, fixing a layout, overflow, safe-area, big-font or RTL problem, deciding what a screen shows or how a button or an error is worded, or when Flutter UI looks plain, dated, generic or templated. Not for Flutter work with no interface in it (state management, networking, build errors). It holds rules from real projects that general Flutter knowledge misses, and sizes its process to the request: a question gets an answer, a screen gets the full pass verified with screenshots.
+description: Build or restyle Flutter UI and UX so it looks modern, belongs to the app's subject and stays consistent with the project's design system — screens, flows, interface wording, themes, adaptive phone/tablet/desktop layouts, navigation bars and tabs, sheets, dashboards, RTL and Arabic, printed PDFs. Use when building or changing a Flutter screen or widget, fixing a layout, overflow, safe-area, big-font or RTL problem, deciding what a screen shows or how a button or an error is worded, or when Flutter UI looks plain, dated, generic or templated. Not for Flutter work with no interface in it (state management, networking, build errors). It holds rules from real projects that general Flutter knowledge misses, and sizes its process to the request: a question gets an answer, a screen gets the full pass verified with screenshots.
 ---
 
 # Flutter Modern UI
@@ -67,6 +67,7 @@ Before writing widgets, decide in a few lines (in `UI_PASS.md` for multi-screen 
 - every state: loading, empty, error, content, refreshing — `references/states.md`;
 - the motion level and places from intake (DESIGN.md › Motion) — `flutter-motion` skill;
 - what sits at the top and bottom edges: app bar or a header in `SafeArea`, a bottom bar or the last list row clear of the navigation bar — `references/layout.md` › System bars;
+- the navigation: which bar, and at most two or three of the patterns in `references/navigation.md` § 2, the same on every screen; every menu and sheet opens from what was tapped;
 - **the words**: the title, the button (verb + object), the empty and error text, written now, not as placeholders — `references/writing.md`.
 
 ## Step 4 — Build
@@ -78,6 +79,7 @@ Read only the references the screen needs. **When the app has a right-to-left la
 | The brief, signature element, palette and typeface from the subject, the sameness check | `references/identity.md` |
 | No brand color: the app's own, then real palettes from Color Hunt, Coolors, Figma, Realtime Colors and Adobe Color, checked and previewed with `scripts/palette.py`, applied as seeds | `references/color.md` |
 | Tasks, navigation, defaults, feedback, forgiveness, first run | `references/ux.md` |
+| The bar, tabs, menus and gestures: floating or hiding bars, menus that open from their button, search at the bottom, long-press shortcuts, glass on bars; iOS 26, Android 16, Material 3 Expressive and iPhone Duo | `references/navigation.md` |
 | What each screen type is for and how it's built (home, detail, sign-in, onboarding, settings, profile, search, paywall, reading) | `references/screens.md` |
 | Button labels, titles, empty and error text, Arabic interface wording | `references/writing.md` |
 | Spacing, radius, type, color roles, sizes | `references/tokens.md` |
@@ -132,7 +134,8 @@ Most of these protect correctness, accessibility or the project's own system and
 14. Motion follows the agreed level (none, soft or expressive), uses tokens, respects reduced motion, and never animates from zero what was already on screen.
 15. Presentation only: state management, routing, DI and data flow stay as they are unless the user asks.
 16. *(house default: the five-line form)* The app has a brief in DESIGN.md (subject, audience, job, feeling, signature). The seed, the typeface and what the home screen shows follow from it; a template default that survives is a decision somebody made, not a leftover.
-17. Words are part of the design: buttons name what happens ("Save changes", not "Submit"), one name per thing through the flow, no placeholder copy ("Success", "No data", "Something went wrong").
+17. Navigation patterns and glass are chosen, not collected: two or three patterns from `references/navigation.md`, the same on every screen; menus, sheets and details open from what was tapped; blur and glass only on the floating layer (bars, sheets, floating buttons), never on cards, rows or backgrounds, and opaque under high contrast.
+18. Words are part of the design: buttons name what happens ("Save changes", not "Submit"), one name per thing through the flow, no placeholder copy ("Success", "No data", "Something went wrong").
 
 ## Scope discipline
 
