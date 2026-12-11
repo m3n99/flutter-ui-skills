@@ -85,6 +85,8 @@ Defaults that show up whatever the subject (fine when the brief calls for them, 
 
 ## 5. Spend boldness in one place
 
+**Premium is structure, not effects.** What makes a screen feel expensive is a clear hierarchy, one type scale used with restraint, a consistent spacing rhythm, aligned edges, calm solid surfaces, real data and words that say what happens. Glass, blur, glow, gradients and heavy shadows hide weak structure rather than fix it: don't reach for them unless the user asks. When a screen looks cheap, fix the structure first (`anti-patterns.md`), then judge it again.
+
 The signature and the screen's primary thing get the design budget. Everything around them is disciplined: neutral surfaces, one accent, standard components, the tokens. After the screenshots are rendered, take one thing away from each screen: a border, a tint, an icon, a label that carries no information. Screens improve more often by removal than by addition.
 
 ### The home screen pass
@@ -96,7 +98,7 @@ The home screen is where generated apps look most alike. Before calling it done,
 3. **One brand color, only where the eye should go**: the primary action, the selected state, the hero number. Everything else stays neutral.
 4. **The main number is the hero**: display size, tabular figures, its label and what changed since last time, on a quiet surface. No gradient card behind it (item 6 above).
 5. **Reuse the mark's shape in the screen**: card corners, the selection indicator or the empty-state motif take the logo's geometry. The brand shows up without a second logo.
-6. **Depth, if the direction has any, frames the mark**: one frosted surface over the mark or the artwork (`directions.md` › Glass & Depth, the one exception), never frosted cards.
+6. **Solid surfaces, no effects for effect's sake**: depth comes from tonal layers, size, weight and spacing. No glass, blur, glow, gradient or heavy shadow added to look premium; those come only when the user asks.
 
 Then the sameness check (§ 4) on the result: with the name covered, could it be another app's home?
 

@@ -163,7 +163,7 @@ Delete with Undo: hide at once → commit on close without Undo → release the 
 - RTL: directional APIs only; numbers in `Ltr`.
 - List-detail: the pane closes with a ✕ in its header, a second click on the open row, or Esc.
 - A few single-choice options: wrapping chips with an inline label, never a scrolling row.
-- Navigation: {flat / hub and spoke / drill-down}; bar {standard `NavigationBar` / floating pill / glass}; patterns {at most three from `navigation.md` § 2, with where each applies, e.g. "bar hides on scroll on the feed only"}; {platform notes}.
+- Navigation: {flat / hub and spoke / drill-down}; bar {standard `NavigationBar` / floating pill; glass only if the user asked}; patterns {at most three from `navigation.md` § 2, with where each applies, e.g. "bar hides on scroll on the feed only"}; {platform notes}.
 
 ## 8. Printed documents (delete if the app doesn't print)
 

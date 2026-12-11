@@ -239,7 +239,7 @@ To fill pre-printed forms (cheques, slips, government forms), `preprinted-forms.
 ```
 plugins/flutter-modern-ui/
 ├── agents/flutter-ui-reviewer.md
-├── evals/                     22 eval cases for `claude plugin eval`
+├── evals/                     23 eval cases for `claude plugin eval`
 └── skills/
     ├── flutter-modern-ui/     SKILL.md · 22 references · scripts (copy, lint, palette)
     │   └── assets/            design_system/ · palettes/ · examples/ (one app built from its own brief)

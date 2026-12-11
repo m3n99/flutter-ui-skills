@@ -4,6 +4,14 @@
 
 Navigation, motion origin and glass, from three sources: short design showcases on navigation patterns, micro-interactions and overlay entrances; a review of [apple-design-skill](https://github.com/dickwu/apple-design-skill) (Apple's Human Interface Guidelines as a skill, MIT); and the platform changes of 2025–2026 (iOS 26 Liquid Glass, Android 16, Material 3 Expressive, iPhone Duo). Only what the plugin lacked was taken, rewritten for Flutter and tied to its tokens and widgets.
 
+### Premium from structure, effects only when asked
+- **No glass, blur, glow or decorative gradients unless the user asks.** The default is solid surfaces, and a screen should look premium from hierarchy, type, spacing, alignment and words alone. Liquid Glass is never raised as a to-do on iOS.
+  - `SKILL.md` rule 17.
+  - `identity.md` › Spend boldness in one place, and the home screen pass.
+  - `navigation.md` § 4–5 (the default is a solid bar).
+  - `directions.md`: Glass & Depth only when the user asks, so media apps default to Soft Minimal or Editorial.
+  - The checklist, reviewer check 15, and anti-pattern 93.
+
 ### Navigation (`navigation.md`, new)
 - Rules for every bar: tabs navigate and never act; 3–5 destinations, always visible, never disabled; icons with labels; selection shown by more than color; each tab keeps its stack; reach, safe area and big fonts.
 - Ten patterns from navigation showcases (bar that hides on scroll, floating pill bar, a button that grows into a menu, swipe between tabs, animated icons, search at the bottom, push-over drawer, hold for shortcuts, collapsing title, swipe back from anywhere), each with when it fits, how to build it in Flutter, what it must keep and what not to do. Pick two or three and record them in DESIGN.md › Navigation: a screen with all ten is a demo.
@@ -34,13 +42,14 @@ Navigation, motion origin and glass, from three sources: short design showcases 
 - `ux.md`: points to `navigation.md`.
 - DESIGN.md template: a Navigation line.
 - `review-checklist.md`: a Navigation and motion origin section.
-- `anti-patterns.md`: six rows (87–92).
+- `anti-patterns.md`: seven rows (87–93).
 - Reviewer agent and `visual-review.md`: check 15, Navigation and glass.
 
 ### Evals
-- Two cases (20 → 22):
+- Three cases (20 → 23):
   - `tabs-navigate-not-act`: "New invoice" leaves the tab bar, the bar doesn't hide on forms, a floating bar keeps clear of the home indicator, and there's no swiping between top-level tabs.
   - `glass-on-content`: glass stays off list cards.
+  - `premium-without-effects`: "make it look premium" gets structural fixes, with no glass, blur or gradients nobody asked for.
 
 ## 1.8.0
 

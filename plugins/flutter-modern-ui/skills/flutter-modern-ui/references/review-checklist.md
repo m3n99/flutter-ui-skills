@@ -25,7 +25,7 @@ Run before reporting UI work as done, against the code **and the screenshots** (
 - [ ] A bar that hides on scroll comes back on scroll-up, at the list's end and with focus; it never hides on forms or under an open keyboard.
 - [ ] A floating bar sits in the safe area plus padding, keeps 48 px targets and 4.5:1 labels, and lists end above it.
 - [ ] Menus, popovers, sheets and details open from what was tapped and close back toward it; indicators slide rather than jump.
-- [ ] Glass or blur appears only on bars, sheets and floating buttons (at most one frosted hero, listed in DESIGN.md), and turns opaque under high contrast.
+- [ ] No glass, blur, glow or decorative gradient unless the user asked for it (recorded in DESIGN.md); if asked, only on bars, sheets and floating buttons, opaque under high contrast. Surfaces are otherwise solid and the screen looks premium from structure alone.
 
 ## Hierarchy
 - [ ] The most important element is obvious within one second (size + weight + position).

@@ -71,7 +71,7 @@ Typical moves: big images at 3:2 or 4:5, serif titles, small-caps overlines (lab
 ---
 
 ## 4. Glass & Depth
-**Fits:** music, weather, smart home, premium lifestyle. **Feel:** layered, luminous, premium.
+**Only when the user asks** for glass, blur, frosted surfaces or the Liquid Glass look. Never chosen by default, not for a media app and not to make an app feel premium. **Fits (once asked):** music, weather, smart home, premium lifestyle. **Feel:** layered, luminous, premium.
 
 | Token | Value |
 |---|---|
@@ -166,7 +166,7 @@ Every direction works right to left, but not equally for free. **full**: the tok
 - Money, health, trust → Soft Minimal, or Enterprise Dense for heavy data entry.
 - Energy, youth, performance → Bold Contrast.
 - Lots of reading → Editorial.
-- Media and atmosphere → Glass & Depth.
+- Media and atmosphere → Soft Minimal or Editorial, with the artwork carrying the mood. Glass & Depth only when the user asks for glass.
 - Kids, learning, habits → Playful.
 - Long working sessions → add Eye comfort.
 
