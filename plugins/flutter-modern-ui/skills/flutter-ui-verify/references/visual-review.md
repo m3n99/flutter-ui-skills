@@ -31,6 +31,7 @@ With DESIGN.md's brief beside the screenshots (`flutter-modern-ui` › identity,
 12. **Wide windows**: content capped, no lines of text 1,200 px long, no huge empty areas, navigation rail instead of a stretched bottom bar, visible scrollbars.
 13. **Consistency**: the same component looks the same across screenshots (cards, pills, headers, sheets).
 14. **Signature**: is the brief's signature element where DESIGN.md says it appears, and absent elsewhere? A KPI row or tinted icon badges are not a signature.
+15. **Navigation and glass**: the bar and the patterns DESIGN.md › Navigation lists, the same on every screen; tabs that only navigate, with labels; a floating bar clear of the home indicator with the last row above it; blur only on bars, sheets and floating buttons, never on cards or rows.
 
 ## Across the set
 

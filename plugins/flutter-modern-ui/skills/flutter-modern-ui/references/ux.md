@@ -16,6 +16,7 @@ A screen can pass every visual check and still make its user tap six times, rety
 - **Push** to go deeper into content. **Modal** (a sheet, or a full-screen dialog with ✕ and Save) for a self-contained task that ends: create, edit, filter, pick. The user should always know which one they're in by how it closes.
 - Back never loses work (`PopScope` on dirty forms) and never surprises: on Android it closes the sheet, then clears a selection or search, then pops the route, then leaves the app.
 - Tabs keep their state and scroll position (`IndexedStack` or `StatefulShellRoute.indexedStack`, `PageStorageKey` on lists). Returning from a detail lands on the same row.
+- How the bar, tabs, menus and gestures look and move (floating bars, bars that hide on scroll, menus from their button, search at the bottom, iOS 26 and Android 16 behaviour): `navigation.md`.
 - Titles say where you are; the selected destination, row and filter are visibly selected. Anything reachable only by a gesture or a long-press is reachable from a visible control too.
 
 ## Less typing, fewer decisions

@@ -26,7 +26,7 @@ Distinctive choices come from the subject's materials, tools, places and habits,
 | Tools and objects (a scoreboard, a stopwatch, a kitchen scale, a siren light) | numerals, dials, rings, stripes, a status light |
 | Places (a pitch, a clinic, a market stall, a workshop) | color pairs, floor markings, signage |
 | How its people write (amounts, dates, names, abbreviations; in Arabic: Naskh for reading, Kufi for signs, Ruq'ah for handwriting) | type choice, number style, what a "row" looks like |
-| The brand, if there is one (logo, shopfront, packaging) | the seed color, a shape, a word |
+| The brand, if there is one (logo, shopfront, packaging) | the seed color, a shape, a word. The logo's shape is a ready signature: its corner becomes the card radius, its curve the selection indicator, its outline the empty-state motif |
 
 Signatures that are cheap to build in Flutter and carry meaning:
 
@@ -79,10 +79,26 @@ Defaults that show up whatever the subject (fine when the brief calls for them, 
 8. ALL-CAPS tracked labels over every section; "See all" on every section; emoji standing in for icons.
 9. App bar actions, a FAB and bottom navigation all present because they exist, not because the flows need them.
 10. Placeholder words: "Welcome back!", "Something went wrong", "No data".
+11. One of the looks generated interfaces keep landing on: warm cream with a high-contrast serif and a terracotta accent; near-black with a single acid-green or vermilion accent; a broadsheet of hairline rules, zero radius and dense columns. Each is fine when the subject asks for it, and a tell when it arrived with no reason.
+12. A big number over a small label with a gradient accent behind it, as the hero of every screen.
+13. 01 / 02 / 03 markers, eyebrows and dividers on content that isn't a sequence: structure that says nothing true about the content.
 
 ## 5. Spend boldness in one place
 
 The signature and the screen's primary thing get the design budget. Everything around them is disciplined: neutral surfaces, one accent, standard components, the tokens. After the screenshots are rendered, take one thing away from each screen: a border, a tint, an icon, a label that carries no information. Screens improve more often by removal than by addition.
+
+### The home screen pass
+
+The home screen is where generated apps look most alike. Before calling it done, run it through these six:
+
+1. **Cut what is only decoration**: background blobs, illustrations unrelated to the data, a tinted circle behind every icon, gradients that carry nothing.
+2. **The app's name and mark at the top**, small (`titleMedium` and the mark at 24–32 px), in the place a greeting usually takes. Show the mark once: it doesn't repeat on cards or in empty states.
+3. **One brand color, only where the eye should go**: the primary action, the selected state, the hero number. Everything else stays neutral.
+4. **The main number is the hero**: display size, tabular figures, its label and what changed since last time, on a quiet surface. No gradient card behind it (item 6 above).
+5. **Reuse the mark's shape in the screen**: card corners, the selection indicator or the empty-state motif take the logo's geometry. The brand shows up without a second logo.
+6. **Depth, if the direction has any, frames the mark**: one frosted surface over the mark or the artwork (`directions.md` › Glass & Depth, the one exception), never frosted cards.
+
+Then the sameness check (§ 4) on the result: with the name covered, could it be another app's home?
 
 ## 6. Record it
 

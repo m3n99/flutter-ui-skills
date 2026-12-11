@@ -66,6 +66,35 @@ Linear only for continuous loops (shimmer, spinners).
 - **Shared axis** between related steps (wizard steps, list → filtered list): slide on one axis + fade.
 - **Neighbours make room**: when an item is inserted or removed, siblings slide; nothing jumps.
 
+## Origin: open from where it was tapped
+
+Motion can say where a thing came from and what just happened. An overlay that appears from nowhere loses both. Every surface that opens has an origin, and it closes back toward it (about 20 % faster):
+
+| Opens | Entrance | Flutter |
+|---|---|---|
+| Menu, popover | scales 0.9 → 1 and fades **from the anchor's corner** | `MenuAnchor` / `PopupMenuButton`; custom: `ScaleTransition(alignment:)` with the anchor's directional corner resolved for RTL |
+| Bottom sheet, share sheet, picker | slides up from the bottom edge, scrim fades | `showAppSheet` (keep the platform's motion) |
+| Card or row → its detail | the card grows into the page (container transform) | `OpenContainer` or a `Hero` with matching radius (recipes 8) |
+| FAB → its menu or form | items rise from the FAB, nearest first, 30–40 ms apart; or the FAB grows into the form | expanding FAB; `OpenContainer` at the expressive level |
+| Dialog | fade + scale 0.96 → 1 from the center | `showAdaptiveDialog`; a container transform from the button only at the expressive level |
+| Message, toast | slides from its edge | `AppMessenger` |
+| A result (saved, sent, failed) | inside the button that caused it: spinner → check, or a shake | `SubmitButton`, `ShakeOnChange` |
+| Success worth celebrating | one small overshoot, once | `AppCurves.pop` (Playful / Bold only) |
+
+- Moving highlights travel, they don't jump: a tab indicator or a selected segment slides to the new item (`TabBar` and `NavigationBar` do it; a custom one animates position with `AnimatedAlign`).
+- A number that changes counts from its old value to the new one (`AnimatedNumber`). It never starts again from zero.
+- Under reduced motion, everything still opens in the same place, with no movement.
+
+## Quick rules (what makes the same pixels feel cheap or finished)
+
+1. **Never linear** for things that start and stop: elements arriving decelerate (`AppCurves.enter`), elements leaving accelerate (`AppCurves.exit`). Linear is only for loops.
+2. **Stagger lists** a few tens of milliseconds apart (40 ms, first 8) at the expressive level, rather than dropping every row at once.
+3. **Presses answer**: scale to 0.98 (soft) or 0.96 (expressive), and spring back on release (`PressScale`).
+4. **Keep it short**: 150–300 ms for interface changes; only routes and large layout changes reach 350–450 ms. A one-second animation on a button is a bug.
+5. **Open from the origin** (above).
+
+These are what the levels already do. Write them down when a user asks why the app feels cheap, then check the shared pieces are actually used.
+
 ## Continuity rules
 
 - Animate from the current value, not from zero (counters, progress, charts, list positions).

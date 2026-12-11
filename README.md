@@ -6,7 +6,7 @@
 </picture>
 
 [![CI](https://github.com/m3n99/flutter-ui-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/m3n99/flutter-ui-skills/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-1.8.0-0F766E)
+![Version](https://img.shields.io/badge/version-1.9.0-0F766E)
 ![Flutter](https://img.shields.io/badge/Flutter-3.41%2B-02569B?logo=flutter&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -239,7 +239,7 @@ To fill pre-printed forms (cheques, slips, government forms), `preprinted-forms.
 ```
 plugins/flutter-modern-ui/
 ├── agents/flutter-ui-reviewer.md
-├── evals/                     20 eval cases for `claude plugin eval`
+├── evals/                     22 eval cases for `claude plugin eval`
 └── skills/
     ├── flutter-modern-ui/     SKILL.md · 22 references · scripts (copy, lint, palette)
     │   └── assets/            design_system/ · palettes/ · examples/ (one app built from its own brief)

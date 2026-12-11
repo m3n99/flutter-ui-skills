@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.9.0
+
+Navigation, motion origin and glass, from three sources: short design showcases on navigation patterns, micro-interactions and overlay entrances; a review of [apple-design-skill](https://github.com/dickwu/apple-design-skill) (Apple's Human Interface Guidelines as a skill, MIT); and the platform changes of 2025–2026 (iOS 26 Liquid Glass, Android 16, Material 3 Expressive, iPhone Duo). Only what the plugin lacked was taken, rewritten for Flutter and tied to its tokens and widgets.
+
+### Navigation (`navigation.md`, new)
+- Rules for every bar: tabs navigate and never act; 3–5 destinations, always visible, never disabled; icons with labels; selection shown by more than color; each tab keeps its stack; reach, safe area and big fonts.
+- Ten patterns from navigation showcases (bar that hides on scroll, floating pill bar, a button that grows into a menu, swipe between tabs, animated icons, search at the bottom, push-over drawer, hold for shortcuts, collapsing title, swipe back from anywhere), each with when it fits, how to build it in Flutter, what it must keep and what not to do. Pick two or three and record them in DESIGN.md › Navigation: a screen with all ten is a demo.
+- Things open from where they were tapped: an origin table for menus, sheets, details, dialogs, results and FAB menus.
+- Glass on bars: blur, fill, scrim, monochrome labels, opaque under high contrast, opaque or barely translucent on Android.
+- Platform state, dated so it can be rechecked:
+  - iOS 26: a floating tab bar that minimizes on scroll, and search as its own tab. Flutter's Cupertino doesn't draw Liquid Glass yet (official work announced September 2026), so the options are listed in order.
+  - iPhone Duo: bars move to the side, while Flutter's stay put.
+  - Android 16 (API 36): edge-to-edge can't be opted out of, and predictive back is on by default.
+  - Material 3 Expressive: a shorter flexible bar, an expanding rail instead of the drawer, and a floating toolbar.
+
+### Glass & Depth direction (`directions.md`): fixed
+- Glass moved from the cards to the functional layer (bars, sheets, floating buttons, popovers), as in Apple's Liquid Glass. Blurred cards muddle the hierarchy, change contrast with whatever is behind them and cost frames in every list.
+- One frosted hero surface over the app's own motif is allowed as a signature, listed in DESIGN.md. Clear glass over media gets a ~35 % scrim, labels on glass stay monochrome, high contrast turns glass opaque, and Android prefers opaque bars.
+
+### Motion (`flutter-motion`)
+- `principles.md` › Origin: each overlay's entrance, from its anchor, edge or source; exits back toward it. Indicators slide rather than jump; numbers count from their old value.
+- `principles.md` › Quick rules: never linear, stagger lists, presses answer (0.98 / 0.96), keep it 150–300 ms, open from the origin.
+- `recipes.md`: a bottom bar that steps aside while reading (and comes back at the end, with focus and with the keyboard); a menu that scales from its anchor, resolved for RTL.
+
+### Identity (`identity.md`)
+- The home screen pass: cut decoration; the name and mark at the top instead of a greeting; one brand color only where the eye should go; the main number as the hero, with no gradient card; the mark's shape reused in the screen; depth that frames the mark.
+- Three more defaults on the sameness list: the looks generated interfaces keep landing on (cream, serif and terracotta; near-black with one acid accent; hairline broadsheet), the gradient big-number hero, and sequence markers on content that isn't a sequence.
+
+### Elsewhere
+- `SKILL.md`: a row for `navigation.md`, navigation in the screen plan, and a new rule 17 (navigation patterns and glass are chosen, not collected). The words rule is now 18.
+- `adaptive.md`: iOS 26, Android 16 and iPhone Duo notes.
+- `ux.md`: points to `navigation.md`.
+- DESIGN.md template: a Navigation line.
+- `review-checklist.md`: a Navigation and motion origin section.
+- `anti-patterns.md`: six rows (87–92).
+- Reviewer agent and `visual-review.md`: check 15, Navigation and glass.
+
+### Evals
+- Two cases (20 → 22):
+  - `tabs-navigate-not-act`: "New invoice" leaves the tab bar, the bar doesn't hide on forms, a floating bar keeps clear of the home indicator, and there's no swiping between top-level tabs.
+  - `glass-on-content`: glass stays off list cards.
+
 ## 1.8.0
 
 Advanced rules adapted from a review of [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT), a web-first UI/UX rule set. Only what this plugin lacked was taken, rewritten for Flutter and tied to its tokens, widgets and tests; its style catalog, palettes and search tool were left out (`color.md` and the brief already cover that ground for Flutter).
