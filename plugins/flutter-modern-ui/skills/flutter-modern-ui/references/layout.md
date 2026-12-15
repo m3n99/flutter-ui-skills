@@ -42,6 +42,7 @@ When the screen is narrow for its text (`context.isNarrow`), the amount moves un
 - Section gap 24, item gap 12, text-group gap 4–8.
 - Inside a card: padding 16; title → subtitle 4; text → actions 16.
 - Everything aligns to the same start edge. Icons and text off by 2–4 px read as cheap immediately.
+- **A messy screen gets a spacing pass first**, with the same content and the same colors: snap every value to the scale, 8 inside groups and 24 between them, one start line, equal card padding, 48 px buttons 8 apart. Most "this looks cheap" screens are fixed here, before any color, font or effect is touched (anti-pattern 93).
 - The last item clears the navigation bar or home indicator and any FAB: `context.listEndPadding()` (the bottom inset + `AppSpace.lg`), `context.listEndPadding(fab: true)` under a FAB (+ 72).
 
 ## Hierarchy

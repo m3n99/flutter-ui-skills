@@ -1,6 +1,6 @@
 ---
 name: flutter-motion
-description: Add or review purposeful animation in Flutter apps — card entrances, list insert/remove/reorder, page and tab transitions, hero/container transforms, button progress and success, counters, progress bars and charts that move from old to new values, sheets, skeleton shimmer, micro-interactions, scroll effects, desktop hover. Use when the user asks for animations, transitions, "make it feel alive/smooth", or when motion feels janky, missing or overdone. Asks how much motion (none, soft or expressive) and where before building, with a small example of each, unless DESIGN.md or the request already says.
+description: Add or review purposeful animation in Flutter apps — card entrances, list insert/remove/reorder, page and tab transitions, hero/container transforms, button progress and success, counters, progress bars and charts that move from old to new values, sheets, skeleton shimmer, micro-interactions (theme switch, step progress, live input feedback, swipe actions, hold to confirm, selection toolbars, multi-select drag), scroll effects, desktop hover. Use when the user asks for animations, transitions, "make it feel alive/smooth", or when motion feels janky, missing or overdone. Asks how much motion (none, soft or expressive) and where before building, with a small example of each, unless DESIGN.md or the request already says.
 ---
 
 # Flutter Motion
@@ -28,6 +28,8 @@ Shared pieces live in the design system (`../flutter-modern-ui/assets/design_sys
    | Charts | `MiniBarChart` rules / chart `duration` + `TickerMode` hold |
    | Errors, toggles | `ShakeOnChange`, `PopOnChange` |
    | Pages | theme `pageTransitionsTheme`; `animations` package for shared axis / container transform |
+   | Theme switch | `MaterialApp(themeAnimationStyle:)` on tokens (recipes § 18.1) |
+   | Steps, live input, swipe, hold, selection | recipes § 18: one pattern per job, listed in DESIGN.md |
 
 4. **Tokens only**: durations from `AppDurations`, curves from `AppCurves`, every duration through `context.motion(d)`, which scales it by the level and turns it off under reduced motion and at `MotionLevel.none`. Distances, stagger, press, pop and shake come from the level (`context.appMotion`), not from per-screen numbers. `references/principles.md` › Motion levels.
 5. **Check performance**: animate transforms and opacity, not layout, where possible; `RepaintBoundary` around continuously animating regions; at most 2–3 blurs on screen; dispose every controller.
@@ -38,7 +40,7 @@ Shared pieces live in the design system (`../flutter-modern-ui/assets/design_sys
 
 The level and the places are the user's choice, made before building: nothing moves that they didn't pick, and nothing moves more than their level.
 
-1. 150–350 ms for UI responses (routes 450 ms; × 1.2 at expressive). Nothing functional over 500 ms.
+1. 150–350 ms for UI responses (routes 450 ms; × 1.2 at expressive). Nothing functional over 500 ms. The one exception is hold to confirm (≈1–1.5 s), where the duration is the confirmation itself.
 2. Enter with deceleration (`AppCurves.enter`), exit with acceleration (`AppCurves.exit`), move on screen with `standard` / `emphasized`. `AppCurves.pop` (overshoot) only for celebrations.
 3. Animate **from the current value**: lists keep item state, counters and bars tween from what's on screen, never restart from zero.
 4. Entrances play once, on first data or a new sort, for the first ~8 items only; never on scroll or on every rebuild.
@@ -52,6 +54,6 @@ The level and the places are the user's choice, made before building: nothing mo
 ## References
 
 - `references/principles.md`: purpose, easing and duration tables, choreography, interruption (retarget, never wait for completion, input stays live), accessibility, performance.
-- `references/recipes.md`: code for every surface above, plus hero, container transform, shared axis, tabs, sheets, scroll effects, drag physics, celebrations.
+- `references/recipes.md`: code for every surface above, plus hero, container transform, shared axis, tabs, sheets, scroll effects, drag physics, celebrations, and the interaction patterns (§ 18: theme switch, connected steps, overscroll, live input feedback, swipe and hold, particle burst, empty-state arrival, selection toolbars, multi-select stacking).
 - `references/testing.md`: testing animations, interruption, filmstrip screenshots, reduced motion, profiling.
 - `references/packages.md`: when to reach for `animations`, `flutter_animate`, Lottie, Rive, confetti, and how to keep them on tokens.

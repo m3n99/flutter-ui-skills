@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.10.0
+
+Interaction feedback and spacing, from two short design showcases: one with a dozen frontend micro-interactions, one with five spacing rules for app screens. Only what the plugin lacked was taken, rewritten for Flutter and tied to its tokens and shared pieces. Like the navigation patterns, the interactions are chosen per app, not collected.
+
+### Motion (`flutter-motion`)
+- `recipes.md` § 18, Interaction patterns (new), with a map of which showcase items were already covered (skeleton → content, celebrations) and code or rules for the rest:
+  - **Theme switch**: `MaterialApp(themeAnimationStyle:)` on the motion tokens, colors only, off under reduced motion; a circular reveal only when asked for.
+  - **Connected steps**: dots joined by a line that fills from its current value in the reading direction; a check on done steps; one label under big fonts.
+  - **Overscroll**: keep the platform's (stretch on Android, bounce on iOS, clamp on desktop); no app-wide bouncing, no custom rubber band.
+  - **Live input feedback**: rules that tick off, a counter near the limit, the derived result as helper text; errors still wait for the first submit.
+  - **Swipe to act**: the action shows during the drag, the icon grows to the threshold with one haptic, RTL-aware directions, Undo for destructive swipes, a menu twin.
+  - **Hold to confirm**: a fill while held that empties on early release, for final actions only, with a `Semantics(onTap:)` and keyboard confirm.
+  - **Particle burst**: expressive and picked only, one shot, never on routine actions; `PopOnChange` stays the default.
+  - **Empty state that arrives**: the last row finishes its exit before the empty state cross-fades in.
+  - **Selection toolbars**: app actions added to the platform's text selection toolbar (`contextMenuBuilder`); a contextual bar with a tweening count and bottom actions in selection mode.
+  - **Multi-selection stacking**: a stacked drag preview with a count, only where items can be dragged somewhere, with a "Move to…" twin.
+- `SKILL.md`: the description, two rows in the surface table, and rule 1's one exception (a hold's duration is the confirmation).
+- `principles.md` › Quick rules: 6, feedback during the gesture, not after.
+
+### Spacing (`flutter-modern-ui`)
+- `tokens.md` › Spacing: cards pad the same on every side; buttons are 48 px tall on touch with 8 px between them.
+- `layout.md` › Spacing rhythm: a messy screen gets a spacing pass first, with the same content and colors, before any color, font or effect.
+
+### Elsewhere
+- `intake.md` › Motion: two places, Theme switch and Gestures and selection, each with its soft and expressive version.
+- `review-checklist.md`: equal card padding, button size and gap, gesture feedback and twins, theme cross-fade and empty-state arrival.
+- `anti-patterns.md`: a Spacing and interaction feedback section (94–98).
+
+### Evals
+- Two cases (23 → 25):
+  - `spacing-pass-first`: a messy card is fixed with spacing (scale, grouping, one start line, equal padding, 48 px buttons 8 apart), keeping its content and colors.
+  - `gesture-feedback`: swipe to delete and hold to confirm give feedback during the gesture, keep Undo and accessible twins, follow RTL, and don't re-ask the motion level.
+
 ## 1.9.1
 
 - **No glass, blur, glow or decorative gradients unless the user asks.** The default is solid surfaces, and a screen should look premium from hierarchy, type, spacing, alignment and words alone. Liquid Glass is never raised as a to-do on iOS.

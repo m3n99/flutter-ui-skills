@@ -38,7 +38,8 @@ Run before reporting UI work as done, against the code **and the screenshots** (
 ## Shapes
 - [ ] One radius family per screen; nested shapes concentric while the gap < outer radius.
 - [ ] No card in a card; no double borders; no stacked shadows.
-- [ ] Same card type → same padding, radius and border.
+- [ ] Same card type → same padding, radius and border; a card's padding is equal on all sides.
+- [ ] Buttons are 48 px tall on touch, with at least 8 px between neighbours.
 - [ ] Shadows only on floating elements and raised KPI tiles.
 
 ## Status and selection
@@ -109,6 +110,8 @@ Run before reporting UI work as done, against the code **and the screenshots** (
 - [ ] Lists keep item state on insert/remove; charts and numbers animate from previous values.
 - [ ] Animations retarget when interrupted (double tap, tap mid-way) and no state change waits for an animation to complete; input is never blocked during a transition.
 - [ ] No infinite animations besides loading indicators; controllers disposed.
+- [ ] Gesture feedback comes during the gesture: a swipe shows its action before release, a hold fills while held. Swipes and holds have visible and screen-reader twins.
+- [ ] The theme switch cross-fades colors only (`themeAnimationStyle`), and a removed last item finishes its exit before the empty state appears.
 
 ## Verification
 - [ ] `flutter analyze` clean for changed files; existing tests still pass.
