@@ -6,7 +6,7 @@
 </picture>
 
 [![CI](https://github.com/m3n99/flutter-ui-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/m3n99/flutter-ui-skills/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-1.9.1-0F766E)
+![Version](https://img.shields.io/badge/version-1.10.0-0F766E)
 ![Flutter](https://img.shields.io/badge/Flutter-3.41%2B-02569B?logo=flutter&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -128,7 +128,7 @@ One plugin with five skills and a reviewer agent:
 |---|---|
 | **`flutter-modern-ui`** | The hub, used for any Flutter UI or UX work: discovery, brief, intake, planning and building, backed by 22 focused references. |
 | **`flutter-design-system`** | Creates, extends or repairs a design system from the brief, from your code or from screenshots of apps you like, and writes `DESIGN.md`. |
-| **`flutter-motion`** | Purposeful animation at the level you pick: entrances, list changes, counters, charts, buttons, transitions. |
+| **`flutter-motion`** | Purposeful animation at the level you pick: entrances, list changes, counters, charts, buttons, transitions, and gesture feedback (swipe actions, hold to confirm, selection bars). |
 | **`flutter-ui-verify`** | A `flutter_test` harness: layout matrix, system bars, sheets and the keyboard, contrast, rendered accessibility, screenshots and contact sheets. Also printed PDFs. |
 | **`flutter-ui-audit`** | Reviews existing screens, reports findings with evidence, fixes the presentation, and proves it with before and after shots. |
 | **`flutter-ui-reviewer`** *(agent)* | Independent design QA on the screenshots, so the work isn't grading itself. |
@@ -239,7 +239,7 @@ To fill pre-printed forms (cheques, slips, government forms), `preprinted-forms.
 ```
 plugins/flutter-modern-ui/
 ├── agents/flutter-ui-reviewer.md
-├── evals/                     23 eval cases for `claude plugin eval`
+├── evals/                     25 eval cases for `claude plugin eval`
 └── skills/
     ├── flutter-modern-ui/     SKILL.md · 22 references · scripts (copy, lint, palette)
     │   └── assets/            design_system/ · palettes/ · examples/ (one app built from its own brief)

@@ -140,6 +140,16 @@ Things that make Flutter UI look default, dated, inconsistent or machine-generat
 | 92 | Swipe between top-level destinations, or across a view with carousels, swipe actions or sliders | gestures collide; top-level places aren't side by side | swipe only between peer views of one list (`TabBarView`); top-level switches fade |
 | 93 | Glass, blur, glow or gradients added unasked to make a screen look premium | hides weak structure instead of fixing it; costs contrast and frames; reads as a template | solid surfaces; fix hierarchy, type, spacing and alignment first; effects only when the user asks |
 
+## Spacing and interaction feedback
+
+| # | Anti-pattern | Why it hurts | Fix |
+|---|---|---|---|
+| 94 | Card padding that differs by side (`EdgeInsets.fromLTRB(16, 8, 16, 12)`), or buttons stacked with no gap | the card looks cut off; thumbs hit two buttons | `EdgeInsets.all(AppSpace.md)`; 48 px buttons, 8 apart (`tokens.md` › Spacing) |
+| 95 | A swipe that only reveals what it did after release, or a hold with no fill | the user commits blind; a mis-swipe deletes | the action and its icon show during the drag; a hold fills and empties on early release (`flutter-motion` › recipes § 18.5) |
+| 96 | Hold to confirm on routine or undoable actions, or with no way for screen readers and keyboards | slows every use; locks some users out | Undo for undoable actions; hold only for final ones, with a `Semantics(onTap:)` confirm |
+| 97 | Every showcase micro-interaction in one app (particles, rubber-band scroll, circular theme reveal, stacking) | reads as a demo, costs frames, tires users | the few the tasks need, recorded in DESIGN.md › Motion; keep the platform's overscroll |
+| 98 | The list snaps to its empty state while the last row is still leaving | looks like a glitch | the row finishes its exit, then `StateSwitcher` cross-fades to the empty state |
+
 ## Smell test
 
 If a screenshot could be any app, it's not done. Look for the **signature element the brief names** (`identity.md` › Find the signature), in the places DESIGN.md lists and nowhere else. A KPI row, a gradient hero or tinted icon badges are not a signature: they are on `identity.md`'s list of defaults that show up whatever the subject.

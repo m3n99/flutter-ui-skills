@@ -56,6 +56,8 @@ Cards (recommended)            Plain rows                     Rich
 | **Pages** | the platform's transition | container transform from a card into its page, shared axis between steps (`flutter-motion` › recipes) |
 | **Sheets and dialogs** | Material's slide-up | Material's slide-up |
 | **Loading** | skeleton shimmer | skeleton shimmer |
+| **Theme switch** | colors cross-fade in 350 ms | the same (a circular reveal only if asked for) |
+| **Gestures and selection** (if the app has swipe actions, holds or multi-select) | the swipe shows its action before release; a hold fills while held; the selection bar slides up | the same, with the action icon growing at the threshold and selected items stacking when dragged |
 
 Add: "Every level keeps motion short (150–450 ms), switches it off when the system asks for reduced motion, and never moves what you're reading."
 

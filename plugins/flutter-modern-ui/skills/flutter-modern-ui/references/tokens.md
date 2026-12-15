@@ -18,6 +18,8 @@ Tokens are named constants. Widgets use names (`AppSpace.md`), never numbers (`1
 Rules:
 
 - **Proximity = relationship**: space inside a group is smaller than space between groups (8 inside, 24 between). Equal spacing everywhere is the main reason screens look flat.
+- **Cards pad the same on every side**: `EdgeInsets.all(AppSpace.md)`, not 16 on the sides and 8 at the top. A card that is tighter on one side looks cut off. A card whose content has its own inset (a full-bleed image, a list inside) is the exception: then the text inside still gets equal padding.
+- **Buttons**: 48 px tall on touch, with 8 (`xs`) between buttons in a row or a stack, so a thumb never lands on both.
 - Use `Column(spacing:)` / `Row(spacing:)` instead of sprinkling `SizedBox`.
 - Every padding, gap and spacing value is one of these. No 2, 3, 6, 10, 14, 18, 20 in widgets (20 only via `AppSpace.screen`).
 

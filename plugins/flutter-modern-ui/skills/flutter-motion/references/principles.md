@@ -90,8 +90,9 @@ Motion can say where a thing came from and what just happened. An overlay that a
 1. **Never linear** for things that start and stop: elements arriving decelerate (`AppCurves.enter`), elements leaving accelerate (`AppCurves.exit`). Linear is only for loops.
 2. **Stagger lists** a few tens of milliseconds apart (40 ms, first 8) at the expressive level, rather than dropping every row at once.
 3. **Presses answer**: scale to 0.98 (soft) or 0.96 (expressive), and spring back on release (`PressScale`).
-4. **Keep it short**: 150–300 ms for interface changes; only routes and large layout changes reach 350–450 ms. A one-second animation on a button is a bug.
+4. **Keep it short**: 150–300 ms for interface changes; only routes and large layout changes reach 350–450 ms. A one-second animation on a button is a bug (hold to confirm is the exception: there the user is holding on purpose).
 5. **Open from the origin** (above).
+6. **Feedback during the gesture, not after**: a swipe shows its action before release, a hold fills while held, a field ticks off its rules as they are met. The user knows what will happen before committing (recipes § 18).
 
 These are what the levels already do. Write them down when a user asks why the app feels cheap, then check the shared pieces are actually used.
 
